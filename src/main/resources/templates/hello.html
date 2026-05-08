@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello, [[${name}]]</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-container">
+        <div class="content">
+            <h1 class="fade-in">Hello, <span class="highlight" th:text="${name}">User</span>!</h1>
+            <p class="subtitle fade-in-delayed">Welcome to your Spring Boot Premium Experience.</p>
+            
+            <div class="input-container fade-in-delayed">
+                <input type="text" id="nameInput" class="input-field" placeholder="Enter new name..." th:value="${name == 'World' ? '' : name}" onkeypress="handleKeyPress(event)">
+            </div>
+
+            <div class="interactive-element">
+                <a th:href="@{/hello/{n}(n=${name})}" class="btn">Click [[${name}]]</a>
+                <a href="/hello/Spring" class="btn secondary">Reset to Spring</a>
+            </div>
+        </div>
+    </div>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <script>
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                const name = document.getElementById('nameInput').value;
+                if (name.trim()) {
+                    window.location.href = '/hello/' + encodeURIComponent(name);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
